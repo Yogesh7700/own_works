@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Porsche 911 GT3 RS</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Preloader Screen -->
+  <div id="loader" class="loader-container">
+    <div class="spinner"></div>
+    <div class="loader-progress-track">
+      <div id="loader-bar" class="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Ambient Glow & Vignette Backdrops -->
+  <div class="ambient-glow"></div>
+  <div class="ambient-vignette"></div>
+
+  <!-- Fixed Animation Canvas (Renders Behind Content) -->
+  <div class="canvas-viewport">
+    <canvas id="sequence-canvas"></canvas>
+  </div>
+
+  <!-- Minimal Luxury Navigation Header -->
+  <header class="navbar">
+    <div class="logo">PORSCHE</div>
+    <nav class="nav-links">
+      <a href="#section-01">01 Front End</a>
+      <a href="#section-02">02 Side Profile</a>
+      <a href="#section-03">03 Rear</a>
+      <a href="#section-04">04 Heart</a>
+      <a href="#section-05">05 Performance</a>
+      <a href="#section-06">06 Final</a>
+    </nav>
+  </header>
+
+  <!-- Website Content Sections -->
+  <main class="content-wrapper">
+
+    <!-- Section 01: FRONT END -->
+    <section id="section-01" class="section section-left">
+      <div class="glass-card">
+        <span class="section-label">01 — FRONT END</span>
+        <h1 class="heading">AERODYNAMICS, MADE VISIBLE</h1>
+        <p class="description">
+          The aggressive front end is designed to manage airflow and generate downforce. Every opening, contour and surface has a purpose: keeping the 911 GT3 RS stable when the pace increases.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 02: SIDE PROFILE -->
+    <section id="section-02" class="section section-right">
+      <div class="glass-card">
+        <span class="section-label">02 — SIDE PROFILE</span>
+        <h2 class="heading">SCULPTED FOR SPEED</h2>
+        <p class="description">
+          Wide proportions, pronounced wheel arches and functional air outlets give the GT3 RS its unmistakable silhouette while directing airflow around the body.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 03: REAR -->
+    <section id="section-03" class="section section-left">
+      <div class="glass-card">
+        <span class="section-label">03 — REAR</span>
+        <h2 class="heading">THE WING THAT MEANS BUSINESS</h2>
+        <p class="description">
+          The enormous rear wing is more than a signature design element. It works with the rest of the aerodynamic package to generate stability and grip at high speed.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 04: HEART -->
+    <section id="section-04" class="section section-right">
+      <div class="glass-card">
+        <span class="section-label">04 — HEART</span>
+        <h2 class="heading">4.0-LITRE NATURALLY ASPIRATED FLAT-SIX</h2>
+        <p class="description">
+          A high-revving naturally aspirated engine delivers 518 hp with immediate throttle response and a distinctive mechanical character.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 05: PERFORMANCE -->
+    <section id="section-05" class="section section-center">
+      <div class="glass-card performance-card">
+        <span class="section-label">05 — PERFORMANCE</span>
+        <h2 class="heading">BUILT AROUND THE TRACK</h2>
+        
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="stat-value">518</span>
+            <span class="stat-unit">HP</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value">3.0</span>
+            <span class="stat-unit">SEC</span>
+            <span class="stat-label-sub">0–60 MPH</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value">184</span>
+            <span class="stat-unit">MPH</span>
+            <span class="stat-label-sub">TOP SPEED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: FINAL -->
+    <section id="section-06" class="section section-hero">
+      <div class="hero-card">
+        <span class="section-label">06 — FINAL</span>
+        <h1 class="hero-title">911 GT3 RS</h1>
+        <p class="hero-tagline">BORN FROM MOTORSPORT.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Porsche GT3 RS. Engineered for maximum performance.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Porsche Smooth Scroll</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Bar Overlay -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-spinner"></div>
+    <div class="loader-bar-bg">
+      <div id="loader-bar" class="loader-bar-fill"></div>
+    </div>
+    <span id="loader-text" class="loader-text">0%</span>
+  </div>
+
+  <!-- Canvas Container pinned to Viewport -->
+  <div class="canvas-container">
+    <canvas id="scroll-canvas"></canvas>
+  </div>
+
+  <!-- Scroll Height Spacer -->
+  <div class="scroll-spacer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

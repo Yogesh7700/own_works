@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIRTUAL_ASSETS</title>
+<style>
+  :root{
+    --bg-navy: #06070f;
+    --bg-navy-2: #0b0e1f;
+    --panel: rgba(255,255,255,0.045);
+    --panel-border: rgba(255,255,255,0.09);
+    --violet: #a78bfa;
+    --violet-2: #7c3aed;
+    --violet-glow: rgba(167,139,250,0.55);
+    --cyan: #22d3ee;
+    --cyan-2: #06b6d4;
+    --cyan-glow: rgba(34,211,238,0.5);
+    --text: #e8ebf6;
+    --text-dim: #9aa2bd;
+    --text-dimmer: #6b7290;
+    --danger: #f87171;
+    --danger-glow: rgba(248,113,113,0.4);
+  }
+
+  *{ box-sizing: border-box; }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--bg-navy);
+    position: relative;
+    overflow-x: hidden;
+    padding: 32px 20px 90px;
+  }
+
+  /* ---------- Animated background ---------- */
+  .bg-layer{
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(124,58,237,0.28), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(34,211,238,0.20), transparent 45%),
+      radial-gradient(circle at 50% 95%, rgba(124,58,237,0.16), transparent 50%),
+      linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-navy-2) 100%);
+    background-size: 200% 200%, 200% 200%, 200% 200%, 100% 100%;
+    animation: bgDrift 22s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgDrift{
+    0%{ background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
+    100%{ background-position: 20% 30%, 80% 40%, 45% 80%, 0 0; }
+  }
+
+  .orb{
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+  .orb1{ width: 340px; height: 340px; top: -80px; left: -100px; background: var(--violet-2); animation: floatOrb1 16s ease-in-out infinite; }
+  .orb2{ width: 300px; height: 300px; top: 40%; right: -120px; background: var(--cyan-2); animation: floatOrb2 20s ease-in-out infinite; }
+  .orb3{ width: 260px; height: 260px; bottom: -100px; left: 30%; background: var(--violet); opacity: 0.35; animation: floatOrb3 24s ease-in-out infinite; }
+
+  @keyframes floatOrb1{ 0%,100%{ transform: translate(0,0); } 50%{ transform: translate(60px, 40px); } }
+  @keyframes floatOrb2{ 0%,100%{ transform: translate(0,0); } 50%{ transform: translate(-50px, 60px); } }
+  @keyframes floatOrb3{ 0%,100%{ transform: translate(0,0); } 50%{ transform: translate(40px, -50px); } }
+
+  .particle{
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px 2px var(--cyan-glow);
+    z-index: -1;
+    opacity: 0.6;
+    animation: particleFloat linear infinite;
+  }
+
+  @keyframes particleFloat{
+    0%{ transform: translateY(0) translateX(0); opacity: 0; }
+    10%{ opacity: 0.7; }
+    90%{ opacity: 0.7; }
+    100%{ transform: translateY(-100vh) translateX(20px); opacity: 0; }
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap{
+    max-width: 1150px;
+    margin: 0 auto;
+    animation: pageEntrance 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes pageEntrance{
+    from{ opacity: 0; transform: translateY(18px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+
+  header{
+    text-align:center;
+    margin-bottom: 30px;
+  }
+
+  header h1{
+    font-size: clamp(28px, 5vw, 46px);
+    letter-spacing: 4px;
+    margin:0;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--cyan), var(--violet), var(--cyan));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: titleShimmer 6s ease-in-out infinite, titleGlow 3.2s ease-in-out infinite;
+  }
+
+  @keyframes titleShimmer{
+    0%{ background-position: 0% center; }
+    50%{ background-position: 100% center; }
+    100%{ background-position: 0% center; }
+  }
+
+  @keyframes titleGlow{
+    0%,100%{ filter: drop-shadow(0 0 14px rgba(124,58,237,0.35)); }
+    50%{ filter: drop-shadow(0 0 26px rgba(34,211,238,0.45)); }
+  }
+
+  header p{
+    margin: 10px 0 0;
+    color: var(--text-dim);
+    font-size: 15px;
+    letter-spacing: 1.5px;
+  }
+
+  .glass{
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 20px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  /* animated border sheen on key panels */
+  .glass-border{
+    position: relative;
+  }
+  .glass-border::before{
+    content:"";
+    position: absolute;
+    inset: -1px;
+    border-radius: 21px;
+    padding: 1px;
+    background: linear-gradient(120deg, transparent, var(--violet-glow), transparent 40%);
+    background-size: 250% 250%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: borderSheen 5s linear infinite;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+  @keyframes borderSheen{
+    0%{ background-position: 0% 0%; }
+    100%{ background-position: 200% 200%; }
+  }
+
+  /* ---------- Connect form ---------- */
+  .form-panel{
+    padding: 22px;
+    margin-bottom: 22px;
+    display:flex;
+    gap:14px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .field{
+    flex: 1 1 220px;
+    display:flex;
+    flex-direction: column;
+    gap:6px;
+  }
+
+  .field label{
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  .field input{
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+
+  .field input::placeholder{ color: rgba(232,235,246,0.35); }
+
+  .field input:focus{
+    border-color: var(--cyan);
+    background: rgba(34,211,238,0.06);
+    box-shadow: 0 0 0 4px rgba(34,211,238,0.14), 0 0 18px rgba(34,211,238,0.25);
+  }
+
+  .error-msg{
+    width: 100%;
+    color: var(--danger);
+    font-size: 13px;
+    min-height: 18px;
+    margin-top: -6px;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .3s ease, opacity .2s ease, background .3s ease, color .3s ease;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .btn:active{ transform: scale(0.95); }
+
+  .btn-connect{
+    width: 170px;
+    height: 48px;
+    padding: 0;
+    border-radius: 20px;
+    color: var(--cyan);
+    background: rgba(34,211,238,0.06);
+    border: 2px solid var(--cyan);
+    letter-spacing: 2px;
+    transition: all 0.5s ease;
+  }
+
+  .btn-connect:hover{
+    color: #04121a;
+    background: linear-gradient(135deg, var(--cyan), var(--violet));
+    box-shadow:
+      rgba(34,211,238,0.35) 0px 4px,
+      rgba(34,211,238,0.28) 0px 8px,
+      rgba(124,58,237,0.22) 0px 12px,
+      rgba(124,58,237,0.16) 0px 16px,
+      rgba(124,58,237,0.1) 0px 20px;
+    transform: translateY(-4px);
+  }
+
+  .btn-connect:active{
+    box-shadow: none;
+    transform: translateY(0) scale(0.96);
+  }
+
+  /* ---------- Toolbar: search + sort ---------- */
+  .toolbar{
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .search-wrap{
+    flex: 1 1 260px;
+    position: relative;
+  }
+
+  .search-wrap svg{
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    stroke: var(--text-dim);
+    pointer-events: none;
+    transition: stroke .25s ease;
+  }
+
+  #searchInput{
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 11px 14px 11px 38px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  #searchInput::placeholder{ color: rgba(232,235,246,0.35); }
+  #searchInput:focus{
+    border-color: var(--violet);
+    background: rgba(167,139,250,0.06);
+    box-shadow: 0 0 0 4px rgba(167,139,250,0.14);
+  }
+  #searchInput:focus ~ svg{ stroke: var(--violet); }
+
+  .sort-wrap{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sort-wrap label{
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  #sortSelect{
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 13.5px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  #sortSelect:focus, #sortSelect:hover{
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 4px rgba(34,211,238,0.12);
+  }
+  #sortSelect option{ background: #0b0e1f; color: var(--text); }
+
+  .counter{
+    font-size: 13px;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    white-space: nowrap;
+  }
+  .counter strong{
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  /* ---------- Grid & Cards ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+  }
+
+  .card{
+    position: relative;
+    padding: 1px;
+    border-radius: 20px;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.05);
+    overflow: hidden;
+    cursor: grab;
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+    animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .35s ease, border-color .35s ease;
+  }
+
+  .card:active{ cursor: grabbing; }
+
+  .card.no-drag{ cursor: default; }
+
+  @keyframes cardEnter{
+    to{ opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card.card-exit{
+    animation: cardExit 0.35s cubic-bezier(0.4, 0, 1, 1) forwards;
+    pointer-events: none;
+  }
+  @keyframes cardExit{
+    to{ opacity: 0; transform: translateY(-8px) scale(0.9); }
+  }
+
+  .card.dragging{
+    opacity: 0.4;
+  }
+  .card.drag-over{
+    box-shadow: 0 0 0 2px var(--cyan-glow), 0 8px 32px rgba(0,0,0,0.35);
+  }
+
+  .card:hover{
+    transform: translateY(-6px) scale(1.02);
+    border-color: rgba(167,139,250,0.5);
+    box-shadow:
+      0 16px 40px rgba(0,0,0,0.45),
+      0 0 0 1px rgba(167,139,250,0.25),
+      0 0 30px rgba(34,211,238,0.18);
+  }
+
+  /* card__glow — soft radial glow that appears on hover */
+  .card__glow{
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(circle at 30% 20%, rgba(167,139,250,0.35), transparent 55%),
+                radial-gradient(circle at 80% 80%, rgba(34,211,238,0.3), transparent 55%);
+    opacity: 0;
+    transition: opacity .4s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .card:hover .card__glow{ opacity: 1; }
+
+  /* card__shine — diagonal sheen that sweeps across on hover */
+  .card__shine{
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 40%;
+    height: 200%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.16), transparent);
+    transform: rotate(20deg);
+    transition: left 0.75s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .card:hover .card__shine{ left: 130%; }
+
+  .card__content{
+    position: relative;
+    z-index: 2;
+    padding: 18px;
+    display:flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 19px;
+  }
+
+  .card-top{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+  }
+
+  .card__image{
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform .35s ease, background .35s ease;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .card:hover .card__image{ transform: scale(1.12); background: rgba(255,255,255,0.1); }
+
+  .favicon{
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
+
+  .card__text{ min-width: 0; flex: 1; }
+
+  .card-name{
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color .3s ease, text-shadow .3s ease;
+  }
+  .card:hover .card-name{
+    color: #ffffff;
+    text-shadow: 0 0 14px rgba(167,139,250,0.6);
+  }
+
+  .card-domain{
+    font-size: 12.5px;
+    color: var(--text-dim);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .card__footer{
+    display:flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .card__button{
+    flex:1;
+    padding: 8px 0;
+    font-size: 11.5px;
+    border-radius: 9px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.03);
+    color: var(--text-dimmer);
+    cursor:pointer;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .15s ease;
+  }
+  .card:hover .card__button{ color: var(--text); }
+
+  .card__button:active{ transform: scale(0.93); }
+
+  .card__button.open:hover{ border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 12px rgba(34,211,238,0.3); }
+  .card__button.edit:hover{ border-color: var(--violet); color: var(--violet); box-shadow: 0 0 12px rgba(167,139,250,0.3); }
+  .card__button.delete:hover{ border-color: var(--danger); color: var(--danger); box-shadow: 0 0 12px rgba(248,113,113,0.3); }
+
+  /* ---------- Empty states ---------- */
+  .empty-state{
+    text-align:center;
+    color: var(--text-dim);
+    padding: 60px 20px;
+    grid-column: 1 / -1;
+    animation: cardEnter 0.5s ease both;
+  }
+  .empty-state .emoji{
+    font-size: 34px;
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+  .empty-state h3{
+    margin: 0 0 6px;
+    color: var(--text);
+    font-size: 18px;
+    letter-spacing: 0.5px;
+  }
+  .empty-state p{
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  /* ---------- Modal ---------- */
+  .modal-backdrop{
+    position: fixed;
+    inset: 0;
+    background: rgba(5,6,15,0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .modal-backdrop.open{
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal{
+    width: min(420px, 90vw);
+    padding: 26px;
+    border-radius: 22px;
+    transform: scale(0.9) translateY(10px);
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    position: relative;
+  }
+  .modal-backdrop.open .modal{
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+
+  .modal h2{
+    margin: 0 0 18px;
+    font-size: 19px;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .modal .field{ margin-bottom: 14px; }
+
+  .modal-actions{
+    display:flex;
+    gap: 10px;
+    margin-top: 18px;
+    justify-content: flex-end;
+  }
+
+  .btn-save{
+    background: linear-gradient(135deg, var(--violet-2), var(--cyan-2));
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(124,58,237,0.35);
+  }
+  .btn-save:hover{
+    box-shadow: 0 6px 22px rgba(34,211,238,0.45);
+    transform: translateY(-2px);
+  }
+
+  .btn-cancel{
+    background: rgba(255,255,255,0.05);
+    color: var(--text-dim);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .btn-cancel:hover{
+    color: var(--text);
+    border-color: rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.08);
+  }
+
+  .modal-error{
+    color: var(--danger);
+    font-size: 13px;
+    min-height: 18px;
+    margin-top: -6px;
+    margin-bottom: 6px;
+  }
+
+  @media (max-width: 560px){
+    .form-panel{ flex-direction: column; align-items: stretch; }
+    .btn-connect{ width: 100%; }
+    .toolbar{ flex-direction: column; align-items: stretch; }
+    .sort-wrap{ justify-content: space-between; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div id="particles"></div>
+
+  <div class="wrap">
+    <header>
+      <h1>VIRTUAL_ASSETS</h1>
+      <p>Your personal digital workspace</p>
+    </header>
+
+    <form id="bookmarkForm" class="glass glass-border form-panel" novalidate>
+      <div class="field">
+        <label for="nameInput">Bookmark Name</label>
+        <input type="text" id="nameInput" placeholder="e.g. MDN" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="urlInput">URL</label>
+        <input type="text" id="urlInput" placeholder="e.g. developer.mozilla.org" autocomplete="off">
+      </div>
+      <button type="submit" class="btn btn-connect">CONNECT</button>
+      <div id="errorMsg" class="error-msg"></div>
+    </form>
+
+    <div class="glass toolbar">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Search by name, domain or URL..." autocomplete="off">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <div class="sort-wrap">
+        <label for="sortSelect">Sort</label>
+        <select id="sortSelect">
+          <option value="">Manual order</option>
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+          <option value="name-asc">Name A-Z</option>
+          <option value="name-desc">Name Z-A</option>
+        </select>
+      </div>
+      <div class="counter"><strong id="bookmarkCount">0</strong> <span id="bookmarkCountLabel">Bookmarks</span></div>
+    </div>
+
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal glass glass-border">
+      <h2>Edit Bookmark</h2>
+      <div class="field">
+        <label for="editNameInput">Bookmark Name</label>
+        <input type="text" id="editNameInput" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="editUrlInput">URL</label>
+        <input type="text" id="editUrlInput" autocomplete="off">
+      </div>
+      <div id="editErrorMsg" class="modal-error"></div>
+      <div class="modal-actions">
+        <button type="button" id="cancelEditBtn" class="btn btn-cancel">Cancel</button>
+        <button type="button" id="saveEditBtn" class="btn btn-save">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  "use strict";
+
+  const STORAGE_KEY = "virtualAssetsBookmarks";
+
+  const DEFAULT_BOOKMARKS = [
+    { name: "course",    url: "https://www.apnacollege.in/start?clientSideRedirect=1" },
+    { name: "Google",    url: "https://www.google.com/" },
+    { name: "YouTube",   url: "https://www.youtube.com/" },
+    { name: "ChatGPT",   url: "https://chatgpt.com/" },
+    { name: "ClassRoom", url: "https://classroom.google.com/" },
+    { name: "netmirror", url: "https://net11.cc/home" },
+    { name: "ovagames",  url: "https://www.ovagames.com/" },
+    { name: "claude",    url: "https://claude.ai/new" },
+    { name: "movies",    url: "https://pantyflix.com/" }
+  ];
+
+  /* ---------- DOM refs ---------- */
+  const form = document.getElementById("bookmarkForm");
+  const nameInput = document.getElementById("nameInput");
+  const urlInput = document.getElementById("urlInput");
+  const errorMsg = document.getElementById("errorMsg");
+  const grid = document.getElementById("grid");
+  const searchInput = document.getElementById("searchInput");
+  const sortSelect = document.getElementById("sortSelect");
+  const bookmarkCount = document.getElementById("bookmarkCount");
+  const bookmarkCountLabel = document.getElementById("bookmarkCountLabel");
+
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  const editNameInput = document.getElementById("editNameInput");
+  const editUrlInput = document.getElementById("editUrlInput");
+  const editErrorMsg = document.getElementById("editErrorMsg");
+  const cancelEditBtn = document.getElementById("cancelEditBtn");
+  const saveEditBtn = document.getElementById("saveEditBtn");
+
+  let editingId = null;
+  let searchQuery = "";
+  let sortMode = "";
+  let draggedId = null;
+
+  /* ---------- Storage ---------- */
+  function generateId(){
+    return "bm_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 9);
+  }
+
+  function loadBookmarks(){
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw === null){
+      const seeded = DEFAULT_BOOKMARKS.map(function(b){
+        return { id: generateId(), name: b.name, url: b.url };
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+      return seeded;
+    }
+    try{
+      const parsed = JSON.parse(raw);
+      if(Array.isArray(parsed)) return parsed;
+      return [];
+    }catch(e){
+      return [];
+    }
+  }
+
+  function saveBookmarks(list){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+
+  let bookmarks = loadBookmarks();
+
+  /* ---------- Validation helpers ---------- */
+  function normalizeUrl(rawUrl){
+    let u = rawUrl.trim();
+    if(!/^https?:\/\//i.test(u)){
+      u = "https://" + u;
+    }
+    return u;
+  }
+
+  function validateUrl(u){
+    try{
+      const parsed = new URL(u);
+      if(parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+      if(!parsed.hostname || parsed.hostname.indexOf(".") === -1) return null;
+      return parsed;
+    }catch(e){
+      return null;
+    }
+  }
+
+  function getFaviconUrl(hostname){
+    return "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(hostname) + "&sz=64";
+  }
+
+  function getDomain(url){
+    try{
+      return new URL(url).hostname;
+    }catch(e){
+      return url;
+    }
+  }
+
+  /* ---------- Particles (decorative, lightweight) ---------- */
+  function initParticles(){
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const container = document.getElementById("particles");
+    const count = window.innerWidth < 600 ? 10 : 18;
+    for(let i = 0; i < count; i++){
+      const p = document.createElement("div");
+      p.className = "particle";
+      const left = Math.random() * 100;
+      const duration = 14 + Math.random() * 14;
+      const delay = Math.random() * 14;
+      const size = 2 + Math.random() * 3;
+      p.style.left = left + "vw";
+      p.style.bottom = "-10px";
+      p.style.width = size + "px";
+      p.style.height = size + "px";
+      p.style.animationDuration = duration + "s";
+      p.style.animationDelay = delay + "s";
+      if(Math.random() > 0.5){
+        p.style.background = "var(--violet)";
+        p.style.boxShadow = "0 0 8px 2px var(--violet-glow)";
+      }
+      container.appendChild(p);
+    }
+  }
+
+  /* ---------- View computation (filter + sort) ---------- */
+  function getViewList(){
+    let list = bookmarks.slice();
+
+    if(searchQuery){
+      const q = searchQuery.toLowerCase();
+      list = list.filter(function(b){
+        const domain = getDomain(b.url).toLowerCase();
+        return b.name.toLowerCase().indexOf(q) !== -1 ||
+               domain.indexOf(q) !== -1 ||
+               b.url.toLowerCase().indexOf(q) !== -1;
+      });
+    }
+
+    if(sortMode === "newest"){
+      list.reverse();
+    }else if(sortMode === "oldest"){
+      // stored order is already oldest-first (new items pushed to end)
+    }else if(sortMode === "name-asc"){
+      list.sort(function(a,b){ return a.name.localeCompare(b.name, undefined, {sensitivity:"base"}); });
+    }else if(sortMode === "name-desc"){
+      list.sort(function(a,b){ return b.name.localeCompare(a.name, undefined, {sensitivity:"base"}); });
+    }
+
+    return list;
+  }
+
+  function dragEnabled(){
+    return searchQuery === "" && sortMode === "";
+  }
+
+  /* ---------- Rendering ---------- */
+  function updateCounter(){
+    const n = bookmarks.length;
+    bookmarkCount.textContent = String(n);
+    bookmarkCountLabel.textContent = n === 1 ? "Bookmark" : "Bookmarks";
+  }
+
+  function createCard(bookmark, index){
+    const domain = getDomain(bookmark.url);
+
+    const card = document.createElement("div");
+    card.className = "card" + (dragEnabled() ? "" : " no-drag");
+    card.setAttribute("data-id", bookmark.id);
+    card.style.animationDelay = (index * 0.05) + "s";
+    card.draggable = dragEnabled();
+
+    const glow = document.createElement("div");
+    glow.className = "card__glow";
+
+    const shine = document.createElement("div");
+    shine.className = "card__shine";
+
+    const content = document.createElement("div");
+    content.className = "card__content";
+
+    const top = document.createElement("div");
+    top.className = "card-top";
+
+    const imageWrap = document.createElement("div");
+    imageWrap.className = "card__image";
+
+    const favicon = document.createElement("img");
+    favicon.className = "favicon";
+    favicon.alt = "";
+    favicon.src = getFaviconUrl(domain);
+    favicon.onerror = function(){ favicon.style.visibility = "hidden"; };
+    imageWrap.appendChild(favicon);
+
+    const textWrap = document.createElement("div");
+    textWrap.className = "card__text";
+
+    const nameEl = document.createElement("div");
+    nameEl.className = "card-name";
+    nameEl.textContent = bookmark.name; // safe: textContent only
+
+    const domainEl = document.createElement("div");
+    domainEl.className = "card-domain";
+    domainEl.textContent = domain; // safe: textContent only
+
+    textWrap.appendChild(nameEl);
+    textWrap.appendChild(domainEl);
+
+    top.appendChild(imageWrap);
+    top.appendChild(textWrap);
+
+    const footer = document.createElement("div");
+    footer.className = "card__footer";
+
+    const openBtn = document.createElement("button");
+    openBtn.type = "button";
+    openBtn.className = "card__button open";
+    openBtn.textContent = "Open";
+    openBtn.addEventListener("click", function(){
+      window.open(bookmark.url, "_blank", "noopener,noreferrer");
+    });
+
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "card__button edit";
+    editBtn.textContent = "Edit";
+    editBtn.addEventListener("click", function(){
+      openEditModal(bookmark.id);
+    });
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.className = "card__button delete";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", function(){
+      handleDelete(bookmark.id);
+    });
+
+    footer.appendChild(openBtn);
+    footer.appendChild(editBtn);
+    footer.appendChild(deleteBtn);
+
+    content.appendChild(top);
+    content.appendChild(footer);
+
+    card.appendChild(glow);
+    card.appendChild(shine);
+    card.appendChild(content);
+
+    if(dragEnabled()){
+      attachDragHandlers(card);
+    }
+
+    return card;
+  }
+
+  function render(){
+    updateCounter();
+    grid.innerHTML = ""; // safe: clearing container only, no user data injected
+
+    if(bookmarks.length === 0){
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      const emoji = document.createElement("div");
+      emoji.className = "emoji";
+      emoji.textContent = "🗂️";
+      const h3 = document.createElement("h3");
+      h3.textContent = "No bookmarks yet";
+      const p = document.createElement("p");
+      p.textContent = "Connect your first website above.";
+      empty.appendChild(emoji);
+      empty.appendChild(h3);
+      empty.appendChild(p);
+      grid.appendChild(empty);
+      return;
+    }
+
+    const viewList = getViewList();
+
+    if(viewList.length === 0){
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      const emoji = document.createElement("div");
+      emoji.className = "emoji";
+      emoji.textContent = "🔍";
+      const h3 = document.createElement("h3");
+      h3.textContent = "No bookmarks found.";
+      empty.appendChild(emoji);
+      empty.appendChild(h3);
+      grid.appendChild(empty);
+      return;
+    }
+
+    viewList.forEach(function(bookmark, index){
+      grid.appendChild(createCard(bookmark, index));
+    });
+  }
+
+  /* ---------- Add ---------- */
+  function addBookmark(name, url){
+    const bookmark = { id: generateId(), name: name, url: url };
+    bookmarks.push(bookmark);
+    saveBookmarks(bookmarks);
+    render();
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    errorMsg.textContent = "";
+
+    const rawName = nameInput.value.trim();
+    const rawUrl = urlInput.value.trim();
+
+    if(rawName === ""){
+      errorMsg.textContent = "Please enter a bookmark name.";
+      return;
+    }
+    if(rawUrl === ""){
+      errorMsg.textContent = "Please enter a URL.";
+      return;
+    }
+
+    const normalizedUrl = normalizeUrl(rawUrl);
+    const validated = validateUrl(normalizedUrl);
+
+    if(!validated){
+      errorMsg.textContent = "Please enter a valid URL.";
+      return;
+    }
+
+    addBookmark(rawName, validated.href);
+
+    nameInput.value = "";
+    urlInput.value = "";
+    errorMsg.textContent = "";
+    nameInput.focus();
+  });
+
+  /* ---------- Delete ---------- */
+  function handleDelete(id){
+    const confirmed = window.confirm("Are you sure you want to delete this bookmark?");
+    if(!confirmed) return;
+
+    const cardEl = grid.querySelector('[data-id="' + cssEscape(id) + '"]');
+    if(cardEl){
+      cardEl.classList.add("card-exit");
+      const finish = function(){
+        bookmarks = bookmarks.filter(function(b){ return b.id !== id; });
+        saveBookmarks(bookmarks);
+        render();
+      };
+      let done = false;
+      cardEl.addEventListener("animationend", function handler(){
+        if(done) return;
+        done = true;
+        cardEl.removeEventListener("animationend", handler);
+        finish();
+      });
+      setTimeout(function(){
+        if(!done){
+          done = true;
+          finish();
+        }
+      }, 400);
+    }else{
+      bookmarks = bookmarks.filter(function(b){ return b.id !== id; });
+      saveBookmarks(bookmarks);
+      render();
+    }
+  }
+
+  function cssEscape(str){
+    if(window.CSS && CSS.escape) return CSS.escape(str);
+    return str.replace(/[^a-zA-Z0-9_-]/g, "\\$&");
+  }
+
+  /* ---------- Edit modal ---------- */
+  function openEditModal(id){
+    const bookmark = bookmarks.find(function(b){ return b.id === id; });
+    if(!bookmark) return;
+
+    editingId = id;
+    editNameInput.value = bookmark.name;
+    editUrlInput.value = bookmark.url;
+    editErrorMsg.textContent = "";
+
+    modalBackdrop.classList.add("open");
+    setTimeout(function(){ editNameInput.focus(); }, 50);
+  }
+
+  function closeEditModal(){
+    modalBackdrop.classList.remove("open");
+    editingId = null;
+    editErrorMsg.textContent = "";
+  }
+
+  function saveEdit(){
+    if(!editingId) return;
+
+    const bookmark = bookmarks.find(function(b){ return b.id === editingId; });
+    if(!bookmark) return;
+
+    const rawName = editNameInput.value.trim();
+    const rawUrl = editUrlInput.value.trim();
+
+    if(rawName === ""){
+      editErrorMsg.textContent = "Please enter a bookmark name.";
+      return;
+    }
+    if(rawUrl === ""){
+      editErrorMsg.textContent = "Please enter a URL.";
+      return;
+    }
+
+    const normalizedUrl = normalizeUrl(rawUrl);
+    const validated = validateUrl(normalizedUrl);
+
+    if(!validated){
+      editErrorMsg.textContent = "Please enter a valid URL.";
+      return;
+    }
+
+    bookmark.name = rawName;
+    bookmark.url = validated.href;
+    saveBookmarks(bookmarks);
+    closeEditModal();
+    render();
+  }
+
+  cancelEditBtn.addEventListener("click", closeEditModal);
+  saveEditBtn.addEventListener("click", saveEdit);
+
+  modalBackdrop.addEventListener("click", function(e){
+    if(e.target === modalBackdrop) closeEditModal();
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && modalBackdrop.classList.contains("open")){
+      closeEditModal();
+    }
+  });
+
+  [editNameInput, editUrlInput].forEach(function(input){
+    input.addEventListener("keydown", function(e){
+      if(e.key === "Enter"){
+        e.preventDefault();
+        saveEdit();
+      }
+    });
+  });
+
+  /* ---------- Search ---------- */
+  searchInput.addEventListener("input", function(){
+    searchQuery = searchInput.value.trim();
+    render();
+  });
+
+  /* ---------- Sort ---------- */
+  sortSelect.addEventListener("change", function(){
+    sortMode = sortSelect.value;
+    render();
+  });
+
+  /* ---------- Drag and drop reordering ---------- */
+  function attachDragHandlers(card){
+    card.addEventListener("dragstart", function(e){
+      draggedId = card.getAttribute("data-id");
+      card.classList.add("dragging");
+      e.dataTransfer.effectAllowed = "move";
+      try{ e.dataTransfer.setData("text/plain", draggedId); }catch(err){}
+    });
+
+    card.addEventListener("dragend", function(){
+      card.classList.remove("dragging");
+      Array.prototype.forEach.call(grid.querySelectorAll(".card"), function(c){
+        c.classList.remove("drag-over");
+      });
+      persistOrderFromDom();
+      draggedId = null;
+    });
+
+    card.addEventListener("dragover", function(e){
+      e.preventDefault();
+      if(!draggedId || draggedId === card.getAttribute("data-id")) return;
+      e.dataTransfer.dropEffect = "move";
+
+      const rect = card.getBoundingClientRect();
+      const midpoint = rect.left + rect.width / 2;
+      const draggedEl = grid.querySelector('[data-id="' + cssEscape(draggedId) + '"]');
+      if(!draggedEl) return;
+
+      if(e.clientX < midpoint){
+        grid.insertBefore(draggedEl, card);
+      }else{
+        grid.insertBefore(draggedEl, card.nextSibling);
+      }
+    });
+
+    card.addEventListener("dragenter", function(e){
+      e.preventDefault();
+      card.classList.add("drag-over");
+    });
+
+    card.addEventListener("dragleave", function(){
+      card.classList.remove("drag-over");
+    });
+
+    card.addEventListener("drop", function(e){
+      e.preventDefault();
+      card.classList.remove("drag-over");
+    });
+  }
+
+  function persistOrderFromDom(){
+    const ids = Array.prototype.map.call(grid.querySelectorAll(".card"), function(c){
+      return c.getAttribute("data-id");
+    });
+    const newOrder = ids.map(function(id){
+      return bookmarks.find(function(b){ return b.id === id; });
+    }).filter(Boolean);
+
+    if(newOrder.length === bookmarks.length){
+      bookmarks = newOrder;
+      saveBookmarks(bookmarks);
+    }
+    render();
+  }
+
+  /* ---------- Init ---------- */
+  initParticles();
+  render();
+})();
+</script>
+</body>
+</html>

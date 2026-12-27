@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Dispatch | Service Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Dispatch home">
+        <span class="brand-mark" aria-hidden="true">d</span>
+        <span>dash<span class="brand-light">dispatch</span></span>
+      </a>
+      <div class="venue"><span class="venue-icon">⌂</span><span><strong>Juniper Kitchen</strong><small>Downtown · Main branch</small></span><span class="chevron">⌄</span></div>
+      <div class="topbar-right"><span class="live-indicator"><i></i> Live board</span><span class="avatar">JK</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div><div class="eyebrow">OPERATIONS <span>/</span> DISPATCH</div><h1>Good afternoon, team <span>✳</span></h1><p>Keep the kitchen and your riders in sync.</p></div>
+        <div class="clock-card"><span class="clock-dot"></span><span><strong id="clock">--:--</strong><small>Local time</small></span></div>
+      </section>
+
+      <section class="metrics" aria-label="Dispatch overview">
+        <article class="metric"><div class="metric-top"><span>Active orders</span><span class="metric-icon icon-green">↗</span></div><strong id="activeCount">0</strong><small>Currently in the kitchen</small></article>
+        <article class="metric"><div class="metric-top"><span>Riders en route</span><span class="metric-icon icon-blue">➜</span></div><strong id="riderCount">0</strong><small>Heading to your restaurant</small></article>
+        <article class="metric"><div class="metric-top"><span>Rider wait time</span><span class="metric-icon icon-orange">◷</span></div><strong id="waitCount">0 <em>min</em></strong><small>Total waiting at restaurant</small></article>
+        <article class="metric"><div class="metric-top"><span>Readiness checks</span><span class="metric-icon icon-purple">✓</span></div><strong id="falseCount">0</strong><small>Food not ready reports</small></article>
+      </section>
+
+      <section class="workspace">
+        <div class="orders-panel">
+          <div class="section-heading"><div><div class="eyebrow">YOUR FLOOR</div><h2>Live orders <span id="orderTotal" class="count-pill">0</span></h2></div><span class="updated"><i></i> Updating live</span></div>
+          <div id="orders" class="orders-list"><div class="empty-state"><div class="empty-art">↗</div><h3>Your board is clear</h3><p>New orders will show up here. Add one to see your dispatch flow in action.</p></div></div>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel add-panel"><div class="panel-heading"><span class="form-icon">＋</span><div><h2>Add an order</h2><p>Plan a rider pickup</p></div></div>
+            <form id="form">
+              <label for="name">Order name</label><div class="input-wrap"><span>⌕</span><input id="name" required maxlength="30" placeholder="e.g. Masala dosa"></div>
+              <div class="field-row"><div><label for="prep">Prep time</label><div class="input-wrap"><input id="prep" type="number" min="1" max="90" step="1" placeholder="20" required><span class="unit">min</span></div></div><div><label for="travel">Rider travel</label><div class="input-wrap"><input id="travel" type="number" min="1" max="90" step="1" placeholder="8" required><span class="unit">min</span></div></div></div>
+              <p class="helper">We’ll time the rider’s arrival with the kitchen’s prep estimate.</p>
+              <button class="primary-button" type="submit">Add to dispatch <span>→</span></button>
+            </form>
+          </section>
+          <section class="note-card"><div class="note-symbol">✦</div><div><strong>Ready when it’s ready</strong><p>Customers only get an accurate update when the food is actually handed off.</p></div></section>
+          <div class="simulation-note"><span>◷</span> Demo mode <i></i> 1 sec = 1 min</div>
+        </aside>
+      </section>
+      <footer>Dispatch board <span>·</span> A little more flow, a little less waiting.</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

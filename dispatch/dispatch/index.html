@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant Dispatch Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Restaurant Dispatch Board</h1>
+    <p>A simulation: 1 second here is 1 minute in real life.</p>
+    <p id="record">False ready marks: 0. Rider waiting time: 0 min.</p>
+
+    <form id="form">
+      <label>Order <input id="name" required maxlength="30" placeholder="Masala dosa"></label>
+      <label>Kitchen prep time (min) <input id="prep" type="number" min="1" max="90" step="1" required></label>
+      <label>Rider travel time to kitchen (min) <input id="travel" type="number" min="1" max="90" step="1" required></label>
+      <button>Add order</button>
+    </form>
+
+    <div id="orders"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
